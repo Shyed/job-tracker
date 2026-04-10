@@ -1,16 +1,41 @@
-# React + Vite
+# Job Tracker App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack job application tracking app built with React and Supabase. This app allows users to manage their job search by storing applications, tracking statuses, and updating progress in real time.
 
-Currently, two official plugins are available:
+## Live Demo
+https://job-tracker-five-phi.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- User authentication (sign up / login)
+- Add job applications
+- Update application status (Applied, Interview, Offer, Rejected)
+- Delete applications
+- Store notes, job links, and interview dates
+- Responsive UI with a clean dashboard layout
 
-## React Compiler
+## Tech Stack
+- React (Vite)
+- Supabase (Authentication + Database)
+- Vercel (Deployment)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How It Works
+Users create an account and log in. Each user can:
+- Add new job applications
+- Track interview dates and notes
+- Update the status as they progress
+- Delete applications they no longer need
 
-## Expanding the ESLint configuration
+All data is securely stored using Supabase with row-level security so users only see their own data.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Screenshots
+(Add screenshots here later)
+
+## Future Improvements
+- Search and filter applications
+- Dashboard analytics (total apps, interviews, offers)
+- Edit application feature
+- Status color indicators
+- Mobile UI improvements
+
+## Author
+Shye
