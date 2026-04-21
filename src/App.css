@@ -1,7 +1,9 @@
+/* Reset boxing size for consistent layout*/
 * {
   box-sizing: border-box;
 }
 
+/* Global body styling (dark theme)*/
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -9,10 +11,12 @@ body {
   color: #e5e7eb;
 }
 
+/* Root container for React app */
 #root {
   min-height: 100vh;
 }
 
+/* Main page layout wrapper */
 .page {
   min-height: 100vh;
   display: flex;
@@ -20,6 +24,7 @@ body {
   background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
 }
 
+/* Header layout */
 .site-header {
   width: 100%;
   max-width: 1200px;
@@ -31,12 +36,14 @@ body {
   gap: 16px;
 }
 
+/* Logo + branding container */
 .logo-area {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
+/* Logo image styling */
 .logo-image {
   width: 72px;
   height: 72px;
@@ -47,17 +54,20 @@ body {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
+/* Brand name txt */
 .brand-name {
   margin: 0 0 6px;
   font-size: 2rem;
   color: #ffffff;
 }
 
+/* Subtitle under name */
 .brand-tagline {
   margin: 0;
   color: #cbd5e1;
 }
 
+/* Layout for login/signup + info section */
 .auth-layout {
   width: 100%;
   max-width: 1200px;
@@ -70,6 +80,7 @@ body {
   align-items: center;
 }
 
+/* Shared card/panel styling */
 .info-panel,
 .auth-card,
 .panel,
@@ -80,6 +91,7 @@ body {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
+/* Info panel (left side description) */
 .info-panel {
   padding: 32px;
 }
@@ -97,6 +109,7 @@ body {
   line-height: 1.6;
 }
 
+/* Info list items */
 .info-list {
   display: flex;
   flex-direction: column;
@@ -111,10 +124,12 @@ body {
   color: #dbeafe;
 }
 
+/* Authentication card (login/signup) */
 .auth-card {
   padding: 28px;
 }
 
+/* Section titles*/
 .auth-card h2,
 .panel h2 {
   margin-top: 0;
@@ -122,6 +137,7 @@ body {
   color: #ffffff;
 }
 
+/* Dashboard container */
 .dashboard {
   width: 100%;
   max-width: 1200px;
@@ -130,6 +146,7 @@ body {
   flex: 1;
 }
 
+/* Welcome banner */
 .welcome-bar {
   padding: 14px 18px;
   margin-bottom: 20px;
@@ -140,6 +157,7 @@ body {
   color: #cbd5e1;
 }
 
+/* Grid layout for dashboard content */
 .content-grid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -147,14 +165,17 @@ body {
   align-items: start;
 }
 
+/* Generic panel container */
 .panel {
   padding: 24px;
 }
 
+/* Form group spacing */
 .form-group {
   margin-bottom: 16px;
 }
 
+/* Form labels */
 .form-group label {
   display: block;
   margin-bottom: 8px;
@@ -163,6 +184,7 @@ body {
   color: #cbd5e1;
 }
 
+/* Input, textarea, select styling*/
 input,
 textarea,
 select {
@@ -176,6 +198,7 @@ select {
   outline: none;
 }
 
+/* Focus effects for inputs */
 input:focus,
 textarea:focus,
 select:focus {
@@ -183,11 +206,13 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
 }
 
+/* Text area resizing */
 textarea {
   resize: vertical;
   min-height: 110px;
 }
 
+/* Button base styles */
 .primary-btn,
 .secondary-btn,
 .danger-btn {
@@ -200,6 +225,7 @@ textarea {
   transition: 0.2s ease;
 }
 
+/* Primary button */
 .primary-btn {
   background: #2563eb;
   color: white;
@@ -218,6 +244,7 @@ textarea {
   background: #475569;
 }
 
+/* Danger button (delete actions) */
 .danger-btn {
   background: #b91c1c;
   color: white;
@@ -227,16 +254,19 @@ textarea {
   background: #991b1b;
 }
 
+/* Full width utility */
 .full-width {
   width: 100%;
 }
 
+/* Auth button layout */
 .auth-actions {
   display: flex;
   gap: 12px;
   margin-top: 8px;
 }
 
+/* Status messages */
 .status-message,
 .status-banner {
   margin-top: 16px;
@@ -251,6 +281,7 @@ textarea {
   margin-bottom: 20px;
 }
 
+/* Application header section*/
 .applications-header {
   display: flex;
   justify-content: space-between;
@@ -258,6 +289,7 @@ textarea {
   margin-bottom: 20px;
 }
 
+/* Badge showing number of applications */
 .application-count {
   display: inline-flex;
   align-items: center;
@@ -271,12 +303,14 @@ textarea {
   font-weight: 700;
 }
 
+/* List of application cards */
 .applications-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* Individual application card */
 .application-card {
   background: #111827;
   border: 1px solid #374151;
@@ -284,6 +318,7 @@ textarea {
   padding: 18px;
 }
 
+/* Top section of card */
 .application-top {
   display: flex;
   justify-content: space-between;
@@ -292,6 +327,7 @@ textarea {
   margin-bottom: 14px;
 }
 
+/* Job title*/
 .application-top h3 {
   margin: 0 0 6px;
   color: white;
@@ -303,16 +339,19 @@ textarea {
   color: #cbd5e1;
 }
 
+/* Status dropdown */
 .status-select {
   max-width: 140px;
 }
 
+/* Application details text */
 .application-details p {
   margin: 8px 0;
   color: #e5e7eb;
   line-height: 1.45;
 }
 
+/* Links inside application */
 .application-details a {
   color: #93c5fd;
   text-decoration: none;
@@ -322,12 +361,14 @@ textarea {
   text-decoration: underline;
 }
 
+/* Card actions (buttons) */
 .card-actions {
   margin-top: 16px;
   display: flex;
   justify-content: flex-end;
 }
 
+/* Empty state message */
 .empty-state {
   border: 1px dashed #475569;
   border-radius: 14px;
@@ -346,6 +387,7 @@ textarea {
   font-size: 0.92rem;
 }
 
+/* Footer styling */
 .site-footer {
   width: 100%;
   max-width: 1200px;
@@ -360,6 +402,7 @@ textarea {
   margin: 0;
 }
 
+/* Responsive design for smaller screens */
 @media (max-width: 900px) {
   .site-header {
     flex-direction: column;
