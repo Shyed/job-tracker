@@ -2,20 +2,26 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import { supabase } from './supabaseClient'
 
+// Main App component for Job Tracker
 function App() {
+
+  // State for user session and applications data
   const [session, setSession] = useState(null)
   const [applications, setApplications] = useState([])
   const [statusMessage, setStatusMessage] = useState('')
 
+  // Auth input fields
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
+  // Form fields for new job application 
   const [company, setCompany] = useState('')
   const [jobTitle, setJobTitle] = useState('')
   const [notes, setNotes] = useState('')
   const [interviewDate, setInterviewDate] = useState('')
   const [jobLink, setJobLink] = useState('')
 
+  // Check for existing session and listen for auth changes
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session)
@@ -30,6 +36,7 @@ function App() {
     return () => subscription.unsubscribe()
   }, [])
 
+  // Fetch application when user logs in
   useEffect(() => {
     if (session) {
       fetchApplications()
@@ -38,6 +45,7 @@ function App() {
     }
   }, [session])
 
+  // Get applications from Supabase DB
   async function fetchApplications() {
     if (!session) return
 
@@ -55,6 +63,7 @@ function App() {
     }
   }
 
+  // Login user
   async function handleLogin() {
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -68,6 +77,7 @@ function App() {
     }
   }
 
+  // Sign up user
   async function handleSignup() {
     const { error } = await supabase.auth.signUp({
       email,
@@ -81,11 +91,13 @@ function App() {
     }
   }
 
+  // Logout user
   async function handleLogout() {
     await supabase.auth.signOut()
     setStatusMessage('')
   }
 
+  // Add new job application
   async function handleSubmit(event) {
     event.preventDefault()
 
@@ -111,6 +123,7 @@ function App() {
       return
     }
 
+    // Reset form after submission
     setCompany('')
     setJobTitle('')
     setNotes('')
@@ -120,6 +133,7 @@ function App() {
     fetchApplications()
   }
 
+  // Update application status 
   async function updateApplicationStatus(id, newStatus) {
     const { error } = await supabase
       .from('applications')
@@ -136,6 +150,7 @@ function App() {
     fetchApplications()
   }
 
+  // Delete application
   async function deleteApplication(id) {
     const { error } = await supabase
       .from('applications')
@@ -152,9 +167,11 @@ function App() {
     fetchApplications()
   }
 
+  // If user is NOT logged in, show login/signup UI
   if (!session) {
     return (
       <div className="page">
+        {/* Header with app branding */}
         <header className="site-header">
           <div className="logo-area">
             <img src="/logo.png" alt="Company Logo" className="logo-image" />
@@ -165,7 +182,10 @@ function App() {
           </div>
         </header>
 
+        {/* Main layout (info panel + auth form) */}
         <main className="auth-layout">
+
+          {/* Left side info section */}
           <section className="info-panel">
             <h2>Stay organized during your job search</h2>
             <p>
@@ -174,6 +194,7 @@ function App() {
               or rejected.
             </p>
 
+            {/* Feature highlights */}
             <div className="info-list">
               <div className="info-item">Save job applications quickly</div>
               <div className="info-item">Track interview dates and notes</div>
@@ -181,9 +202,11 @@ function App() {
             </div>
           </section>
 
+          {/* Right side login/signup form */}
           <section className="auth-card">
             <h2>Login</h2>
 
+            {/* Email input */}
             <div className="form-group">
               <label>Email</label>
               <input
@@ -194,6 +217,7 @@ function App() {
               />
             </div>
 
+            {/* Password input */}
             <div className="form-group">
               <label>Password</label>
               <input
@@ -204,6 +228,7 @@ function App() {
               />
             </div>
 
+            {/* Login + Signup buttons */}
             <div className="auth-actions">
               <button onClick={handleLogin} className="primary-btn">
                 Login
@@ -213,10 +238,12 @@ function App() {
               </button>
             </div>
 
+            {/* Show error/sucess messages */}
             {statusMessage && <p className="status-message">{statusMessage}</p>}
           </section>
         </main>
 
+        {/* Footer */}
         <footer className="site-footer">
           <p>© 2026 Job Tracker. Keep your application process organized.</p>
         </footer>
@@ -224,8 +251,11 @@ function App() {
     )
   }
 
+  // Logged-in dashboard view
   return (
     <div className="page">
+
+      {/* Header with logout */}
       <header className="site-header">
         <div className="logo-area">
           <img src="/logo.png" alt="Company Logo" className="logo-image" />
@@ -241,17 +271,24 @@ function App() {
       </header>
 
       <main className="dashboard">
+
+        {/* Logged-in user info */}
         <section className="welcome-bar">
           <p>Logged in as {session.user.email}</p>
         </section>
 
+        {/* Global status message */}
         {statusMessage && <div className="status-banner">{statusMessage}</div>}
 
+        {/* Main dashboard layout (form + list) */}
         <div className="content-grid">
+
+          {/* Add new application form */}
           <section className="panel">
             <h2>Add Application</h2>
-
             <form onSubmit={handleSubmit} className="application-form">
+              
+              {/* Form fields */}
               <div className="form-group">
                 <label>Company</label>
                 <input
@@ -307,12 +344,14 @@ function App() {
             </form>
           </section>
 
+          {/* Application list */}
           <section className="panel">
             <div className="applications-header">
               <h2>Applications</h2>
               <span className="application-count">{applications.length}</span>
             </div>
 
+            {/* Shot empty state OR list */}
             {applications.length === 0 ? (
               <div className="empty-state">
                 <p>No applications yet.</p>
@@ -320,14 +359,18 @@ function App() {
               </div>
             ) : (
               <div className="applications-list">
+                {/* Loop through applications */}
                 {applications.map((app) => (
                   <div key={app.id} className="application-card">
+
+                    {/* Top section (company + status) */}
                     <div className="application-top">
                       <div>
                         <h3>{app.company}</h3>
                         <p className="job-title">{app.job_title}</p>
                       </div>
 
+                      {/* Status dropdown */}
                       <select
                         className="status-select"
                         value={app.status || 'Applied'}
@@ -340,7 +383,9 @@ function App() {
                       </select>
                     </div>
 
+                    {/* Optional details */}
                     <div className="application-details">
+                      {/* Conditionally show fields if they exist */}
                       {app.interview_date && (
                         <p>
                           <strong>Interview Date:</strong> {app.interview_date}
@@ -363,6 +408,7 @@ function App() {
                       )}
                     </div>
 
+                    {/* Delete action */}
                     <div className="card-actions">
                       <button
                         onClick={() => deleteApplication(app.id)}
@@ -379,6 +425,7 @@ function App() {
         </div>
       </main>
 
+      {/* Footer */}
       <footer className="site-footer">
         <p>© 2026 Job Tracker. Keep your application process organized.</p>
       </footer>
