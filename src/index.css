@@ -1,3 +1,4 @@
+// Reset default spacing and ensure full height layout
 html,
 body,
 #root {
@@ -7,10 +8,12 @@ body,
   width: 100%;
 }
 
+// User border-box for easuer sizing and layout control
 * {
   box-sizing: border-box;
 }
 
+// Set global font for entire app
 body {
   font-family: Arial, sans-serif;
 }
