@@ -1,19 +1,62 @@
-// Reset default spacing and ensure full height layout
-html,
-body,
-#root {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
+:root {
+  color-scheme: dark;
+  --canvas: #10151f;
+  --surface: #181f2c;
+  --line: #303a4c;
+  --subtle: #aab6cb;
+  --mint: #9cf0c5;
+  color: #f1f5fb;
+  background: var(--canvas);
+  font: 500 15px/1.5 'Manrope Variable', system-ui, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 750; letter-spacing: -.035em; line-height: 1.18; }
+p { color: var(--subtle); }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .65rem 1rem;
+  font-size: .93rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: transparent;
+  transition: background .15s, border-color .15s;
+}
+button:hover, .button:hover { background: #242e40; border-color: #516079; }
+.primary { background: var(--mint); color: #122c25; border-color: transparent; }
+.primary:hover { background: #bcfbdc; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #a9c7ff; outline-offset: 3px; }
+label { font-size: .9rem; font-weight: 680; }
+input, textarea, select {
+  display: block;
   width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid #3e4960;
+  background: var(--canvas);
+  padding: 10px 12px;
+  font-weight: 500;
+  font-size: .96rem;
+  margin-top: 5px;
 }
-
-// User border-box for easuer sizing and layout control
-* {
-  box-sizing: border-box;
+input::placeholder, textarea::placeholder { color: #94a3ba; }
+textarea { resize: vertical; }
+button svg, .button svg, .date svg { flex-shrink: 0; }
+[role="alert"] { color: #ffadb4; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  input, textarea, select { font-size: 16px; }
 }
-
-// Set global font for entire app
-body {
-  font-family: Arial, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
